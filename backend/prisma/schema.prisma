@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  password    String
+  name        String?
+  role        String   @default("lawyer")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt()
+  clients     Client[] @relation("UserClient")
+  cases       Case[]   @relation("UserCase")
+  documents   Document[] @relation("UserDocument")
+  events      Event[]  @relation("UserEvent")
+}
+
+model Client {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  phone       String?
+  email       String?
+  address     String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt()
+  
+  // ИЗМЕНЕНО: добавлены знаки вопроса, чтобы связь была необязательной
+  user        User?    @relation("UserClient", fields: [userId], references: [id])
+  userId      String?  
+  
+  cases       Case[]   @relation("CaseClient")
+  events      Event[]  @relation("EventClient")
+}
+
+model Case {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  status       String
+  deadline      DateTime?
+  deadlineNote  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt()
+  client       Client   @relation("CaseClient", fields: [clientId], references: [id])
+  clientId     String
+  assignedTo   User     @relation("UserCase", fields: [assignedToId], references: [id])
+  assignedToId String
+  documents    Document[] @relation("CaseDocument")
+  events       Event[]  @relation("CaseEvent")
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  storagePath String
+  size        Int      @default(0)
+  mimeType    String   @default("application/octet-stream")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt()
+  case        Case?    @relation("CaseDocument", fields: [caseId], references: [id])
+  caseId      String?
+  uploader    User     @relation("UserDocument", fields: [uploaderId], references: [id])
+  uploaderId  String
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  startTime   DateTime
+  endTime     DateTime?
+  type        String
+  location    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt()
+  client      Client?  @relation("EventClient", fields: [clientId], references: [id])
+  clientId    String?
+  case        Case?    @relation("CaseEvent", fields: [caseId], references: [id])
+  caseId      String?
+  user        User?    @relation("UserEvent", fields: [userId], references: [id])
+  userId      String?
+}

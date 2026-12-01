@@ -1,0 +1,514 @@
+
+# 2026-11-25 14:01:21.326437
++y
+
+# 2026-11-25 14:08:03.979685
++yes
+
+# 2026-11-25 14:08:51.165679
++Твоя задача: создать файл `setup-guide.md` в текущей папке с пошаговыми инструкциями для Windows (PowerShell) по инициализации проекта "LegalFlow CRM".
++
++⚠️ АБСОЛЮТНЫЕ ПРАВИЛА (не нарушать):
++1. Весь текст, комментарии и названия файлов — СТРОГО НА РУССКОМ ЯЗЫКЕ.
++2. В схеме Prisma используй ТОЛЬКО `@default(now())` и `@updatedAt()` (строго со скобками!). Никаких `now__` или других опечаток.
++3. Все ID должны быть `String @id @default(uuid())`.
++4. НЕ выполняй команды установки прямо сейчас. Твоя единственная задача — создать файл `setup-guide.md`.
++
++Стек проекта:
++- Backend: Express + TypeScript + Prisma + PostgreSQL (порт 3001)
++- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui
++
++Действия:
++1. Создай файл `setup-guide.md`.
++2. Включи в него разделы:
++   - Инициализация бэкенда (создание папки, npm init, установка зависимостей, tsconfig.json, скрипты package.json).
++   - Инициализация фронтенда (npm create vite, установка tailwind, инициализация shadcn/ui через `npx shadcn@latest init`, установка доп. библиотек).
++   - Настройка базы данных (Prisma): команда `npx prisma init`, пример `.env`, и ВСТАВКА СХЕМЫ, указанной ниже.
++   - Корневой package.json с скриптами для одновременного запуска (через `concurrently`).
++3. В раздел "Настройка базы данных" вставь ЭТУ ТОЧНУЮ схему Prisma, слово в слово, без изменений:
++
++```prisma
++generator client {
++  provider = "prisma-client-js"
++}
++datasource db {
++  provider = "postgresql"
++  url      = env("DATABASE_URL")
++}
++model User {
++  id          String   @id @default(uuid())
++  email       String   @unique
++  password    String
++  name        String?
++  role        String   @default("lawyer")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  clients     Client[] @relation("UserClient")
++  cases       Case[]   @relation("UserCase")
++  documents   Document[] @relation("UserDocument")
++  events      Event[]
++}
++model Client {
++  id          String   @id @default(uuid())
++  name        String
++  type        String
++  phone       String?
++  email       String?
++  address     String?
++  status      String   @default("active")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  user        User     @relation("UserClient", fields: [userId], references: [id])
++  userId      String
++  cases       Case[]
++  events      Event[]
++}
++model Case {
++  id          String   @id @default(uuid())
++  title       String
++  description String?
++  status      String
++  deadline    DateTime?
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  client      Client   @relation("CaseClient", fields: [clientId], references: [id])
++  clientId    String
++  assignedTo  User     @relation("UserCase", fields: [assignedToId], references: [id])
++  assignedToId String
++  documents   Document[]
++  events      Event[]
++}
++model Document {
++  id          String   @id @default(uuid())
++  name        String
++  type        String
++  storagePath String
++  size        Int      @default(0)
++  mimeType    String   @default("application/octet-stream")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  case        Case     @relation("CaseDocument", fields: [caseId], references: [id])
++  caseId      String
++  uploader    User     @relation("UserDocument", fields: [uploaderId], references: [id])
++  uploaderId  String
++}
++model Event {
++  id          String   @id @default(uuid())
++  title       String
++  description String?
++  startTime   DateTime
++  endTime     DateTime?
++  type        String
++  location    String?
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  client      Client   @relation("EventClient", fields: [clientId], references: [id])
++  clientId    String
++  case        Case     @relation("EventCase", fields: [caseId], references: [id])
++  caseId      String
++}
+
+# 2026-11-25 14:09:49.192653
++yes
+
+# 2026-11-25 14:14:26.824370
++Твоя задача: создать файл `setup-guide.md` в текущей папке и записать в него инструкции по инициализации проекта "LegalFlow CRM".
++
++⚠️ АБСОЛЮТНЫЕ ПРАВИЛА (не нарушать):
++1. Весь текст, комментарии и названия файлов — СТРОГО НА РУССКОМ ЯЗЫКЕ.
++2. В схеме Prisma используй ТОЛЬКО `@default(now())` и `@updatedAt()` (строго со скобками!). Никаких `now__` или других опечаток.
++3. Все ID должны быть `String @id @default(uuid())`.
++4. ЗАПРЕЩЕНО использовать Python-скрипты для редактирования файлов. Просто создай или перезапиши файл `setup-guide.md` целиком.
++5. НЕ выполняй команды установки прямо сейчас. Только создай файл.
++
++Стек проекта:
++- Backend: Express + TypeScript + Prisma + PostgreSQL (порт 3001)
++- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui
++
++Содержимое файла `setup-guide.md` должно быть следующим (скопируй и запиши это целиком):
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y
+
+# 2026-11-25 14:33:24.804712
++yes
+
+# 2026-11-25 14:34:33.104574
++Твоя задача: создать файл `setup-guide.md` в текущей папке и записать в него инструкции по инициализации проекта "LegalFlow CRM".
++
++⚠️ АБСОЛЮТНЫЕ ПРАВИЛА (не нарушать):
++1. Весь текст, комментарии и названия файлов — СТРОГО НА РУССКОМ ЯЗЫКЕ.
++2. В схеме Prisma используй ТОЛЬКО `@default(now())` и `@updatedAt()` (строго со скобками!). Никаких `now__` или других опечаток.
++3. Все ID должны быть `String @id @default(uuid())`.
++4. ЗАПРЕЩЕНО использовать Python-скрипты или другие инструменты для редактирования файлов. Просто создай или перезапиши файл `setup-guide.md` целиком через свой встроенный механизм записи файлов.
++5. НЕ выполняй команды установки прямо сейчас. Только создай файл.
++
++Стек проекта:
++- Backend: Express + TypeScript + Prisma + PostgreSQL (порт 3001)
++- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui
++
++Содержимое файла `setup-guide.md` должно быть следующим (скопируй и запиши это целиком, без изменений):
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y
+
+# 2026-11-25 14:38:30.792763
++yes
+
+# 2026-11-25 14:39:00.931238
++Твоя задача: создать файл `setup-guide.md` в текущей папке и записать в него инструкции по инициализации проекта "LegalFlow CRM".
++
++⚠️ АБСОЛЮТНЫЕ ПРАВИЛА (не нарушать):
++1. Весь текст, комментарии и названия файлов — СТРОГО НА РУССКОМ ЯЗЫКЕ.
++2. В схеме Prisma используй ТОЛЬКО `@default(now())` и `@updatedAt()` (строго со скобками!). Никаких `now__` или других опечаток.
++3. Все ID должны быть `String @id @default(uuid())`.
++4. ЗАПРЕЩЕНО использовать Python-скрипты или другие инструменты для редактирования файлов. Просто создай или перезапиши файл `setup-guide.md` целиком через свой встроенный механизм записи файлов.
++5. НЕ выполняй команды установки прямо сейчас. Только создай файл.
++
++Стек проекта:
++- Backend: Express + TypeScript + Prisma + PostgreSQL (порт 3001)
++- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui
++
++Содержимое файла `setup-guide.md` должно быть следующим (скопируй и запиши это целиком, без изменений):
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y
+
+# 2026-11-25 14:39:45.065920
++yes
+
+# 2026-11-25 14:40:06.546287
++y
+
+# 2026-11-25 14:44:19.469914
++Твоя задача: создать файл `setup-guide.md` в текущей папке и записать в него инструкции по инициализации проекта "LegalFlow CRM".
++
++⚠️ АБСОЛЮТНЫЕ ПРАВИЛА (не нарушать):
++1. Весь текст, комментарии и названия файлов — СТРОГО НА РУССКОМ ЯЗЫКЕ.
++2. В схеме Prisma используй ТОЛЬКО `@default(now())` и `@updatedAt()` (строго со скобками!). Никаких `now__` или других опечаток.
++3. Все ID должны быть `String @id @default(uuid())`.
++4. ЗАПРЕЩЕНО использовать Python-скрипты или другие инструменты для редактирования файлов. Просто создай или перезапиши файл `setup-guide.md` целиком через свой встроенный механизм записи файлов.
++5. НЕ выполняй команды установки прямо сейчас. Только создай файл.
++
++Стек проекта:
++- Backend: Express + TypeScript + Prisma + PostgreSQL (порт 3001)
++- Frontend: React + Vite + TypeScript + Tailwind CSS + shadcn/ui
++
++Содержимое файла `setup-guide.md` должно быть следующим (скопируй и запиши это целиком, без изменений):
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y
+
+# 2026-11-25 14:48:09.894243
++yes
+
+# 2026-11-25 14:50:19.306052
++Создай файл `setup-guide.md` с инструкциями по инициализации проекта LegalFlow CRM.
++
++Структура файла (запиши это текстом, НЕ используй markdown-блоки с командами):
++
++Раздел 1: Инициализация бэкенда
++- Команды для создания папки backend и npm init
++- Список зависимостей: express, typescript, @types/express, @types/node, ts-node, nodemon, cors, @types/cors, dotenv, prisma, @prisma/client, bcryptjs, jsonwebtoken, multer
++- Настройка tsconfig.json (target ES2020, module commonjs, strict true)
++- Скрипты package.json: dev (nodemon), build (tsc), start (node dist/index.js)
++
++Раздел 2: Инициализация фронтенда
++- Команда создания Vite проекта с шаблоном react-ts
++- Установка Tailwind CSS и инициализация
++- Инициализация shadcn/ui (npx shadcn@latest init)
++- Добавление компонентов: button, input, dialog, card
++- Установка библиотек: react-router-dom, @tanstack/react-query, axios, date-fns, lucide-react
++
++Раздел 3: Настройка базы данных Prisma
++- Команда npx prisma init
++- Переменная DATABASE_URL для PostgreSQL
++- Схема Prisma с 5 моделями:
++  * User: id (String uuid), email (unique), password, name, role (lawyer/admin), createdAt, updatedAt, связи с Client, Case, Document, Event
++  * Client: id (String uuid), name, type, phone, email, address, status, userId (связь с User), createdAt, updatedAt, связи с Case, Event
++  * Case: id (String uuid), title, description, status (New/InProgress/Court/Closed), deadline, clientId (связь с Client), assignedToId (связь с User), createdAt, updatedAt, связи с Document, Event
++  * Document: id (String uuid), name, type, storagePath, size (Int), mimeType, caseId (связь с Case), uploaderId (связь с User), createdAt, updatedAt
++  * Event: id (String uuid), title, description, startTime, endTime, type (courtHearing/meeting/deadline), clientId (связь с Client), caseId (связь с Case), location, createdAt, updatedAt
++- Все связи через @relation с именами (UserClient, UserCase, CaseClient, CaseDocument, EventClient, EventCase)
++- Все createdAt: @default(now()), все updatedAt: @updatedAt()
++- Команда миграции: npx prisma migrate dev --name init
++
++Раздел 4: Корневой package.json
++- Скрипты: install-all, dev:backend, dev:frontend, dev (через concurrently), build, build:backend, build:frontend
++- devDependency: concurrently
++
++ВАЖНО:
++- Весь текст на русском языке
++- НЕ создавай файлы с именами команд (это была ошибка)
++- Просто запиши инструкции в setup-guide.md как обычный текст
++- После создания файла напиши: "ФАЙЛ СОЗДАН"
+
+# 2026-11-25 14:50:23.988291
++yes
+
+# 2026-11-25 14:59:01.123132
++Покажи соделжимое файла setup-guide.md прямо здесь в чате
+
+# 2026-11-25 14:59:11.850564
++y
+
+# 2026-11-25 15:02:21.585505
++Как этот файл скопировать?
+
+# 2026-11-25 15:05:53.509819
++Раздел 1: Инициализация бэкенРаздел 
+
+# 2026-11-25 15:05:59.252251
++Отличная работа, файл почти идеален! Но есть 1 крошечная ошибка в связях Prisma, которая заблокирует миграцию.
++
++В модели User есть связь:
++events Event[] @relation("UserEvent")
++
++Но в модели Event нет обратной связи. Пожалуйста, обнови модель Event, добавив userId и user, а также сделай endTime опциональным (DateTime?):
++
++model Event {
++  id          String    @id @default(uuid())
++  title       String
++  description String?
++  startTime   DateTime
++  endTime     DateTime?
++  type        String
++  clientId    String?
++  client      Client?   @relation("EventClient", fields: [clientId], references: [id])
++  caseId      String?
++  case        Case?     @relation("EventCase", fields: [caseId], references: [id])
++  userId      String?
++  user        User?     @relation("UserEvent", fields: [userId], references: [id])
++  location    String?
++  createdAt   DateTime  @default(now())
++  updatedAt   DateTime  @updatedAt
++}
++
++Просто замени модель Event в файле `setup-guide.md` на эту версию. Больше ничего не меняй.
++После исправления напиши: "✅ ИСПРАВЛЕНО. ГОТОВ К УСТАНОВКЕ ПАКЕТОВ".
+
+# 2026-11-25 15:06:06.370027
++y
+
+# 2026-11-25 15:14:11.015884
++yes
+
+# 2026-11-25 15:15:02.151545
++Твоя единственная задача: создать файл `setup-guide.md` в текущей папке `E:\CRM\LegalFlow_CRM` и записать в него ТОЧНО этот текст, без единого изменения, без добавлений и без использования Python-скриптов.
++
++⚠️ ЗАПРЕЩЕНО:
++1. Использовать Python-скрипты для записи файлов.
++2. Менять, сокращать или "улучшать" приведенный ниже текст.
++3. Создавать файлы с именами команд.
++
++ПРОСТО запиши следующий текст в файл `setup-guide.md`:
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y
+
+# 2026-11-25 15:15:06.057598
++yes
+
+# 2026-11-25 15:15:16.816955
++y
+
+# 2026-11-25 15:31:40.226903
++Твоя единственная задача: создать файл `setup-guide.md` в текущей папке `E:\CRM\LegalFlow_CRM` и записать в него ТОЧНО этот текст, без единого изменения, без добавлений и без использования Python-скриптов.
++
++⚠️ ЗАПРЕЩЕНО:
++1. Использовать Python-скрипты для записи файлов.
++2. Менять, сокращать или "улучшать" приведенный ниже текст.
++3. Создавать файлы с именами команд.
++
++ПРОСТО запиши следующий текст в файл `setup-guide.md`:
++
++# Руководство по инициализации проекта LegalFlow CRM
++
++Этот файл содержит пошаговые инструкции для настройки проекта на Windows (PowerShell).
++
++## 1. Инициализация бэкенда (Express + TypeScript)
++
++### Создание папки и инициализация проекта
++```powershell
++mkdir backend
++cd backend
++npm init -y         npm install express typescript @types/express @types/node ts-node nodemon cors @types/cors dotenv prisma @prisma/client bcryptjs jsonwebtoken multer       Создайте файл tsconfig.json в папке backend/:{
++  "compilerOptions": {
++    "target": "ES2020",
++    "module": "commonjs",
++    "lib": ["ES2020", "dom"],
++    "strict": true,
++    "esModuleInterop": true,
++    "skipLibCheck": true,
++    "outDir": "dist",
++    "rootDir": ".",
++    "resolveJsonModule": true,
++    "declaration": true
++  },
++  "include": ["**/*.ts"],
++  "exclude": ["node_modules", "dist"]
++}      Добавьте в backend/package.json:  "scripts": {
++  "dev": "nodemon --exec ts-node src/index.ts",
++  "build": "tsc",
++  "start": "node dist/index.js"
++}    Создание проекта Vite   cd ..
++npm create vite@latest frontend -- --template react-ts
++cd frontend
++npm install    Установка Tailwind CSS  npm install -D tailwindcss postcss autoprefixer
++npx tailwindcss init -p    В tailwind.config.js:  /** @type {import('tailwindcss').Config} */
++export default {
++  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
++  theme: { extend: {} },
++  plugins: [],
++}    В src/index.css добавь:  @tailwind base;
++@tailwind components;
++@tailwind utilities;  Установка и инициализация shadcn/ui   npx shadcn@latest init
++npx shadcn@latest add button input dialog card
++npm install react-router-dom @tanstack/react-query axios date-fns lucide-react     Инициализация Prisma  cd ../backend
++npx prisma init   В файле backend/.env укажи: DATABASE_URL="postgresql://postgres:password@localhost:5432/legalflow_db?schema=public"   Открой backend/prisma/schema.prisma и вставь эту схему ЦЕЛИКОМ: generator client {
++  provider = "prisma-client-js"
++}
++datasource db {
++  provider = "postgresql"
++  url      = env("DATABASE_URL")
++}
++model User {
++  id          String   @id @default(uuid())
++  email       String   @unique
++  password    String
++  name        String?
++  role        String   @default("lawyer")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  clients     Client[] @relation("UserClient")
++  cases       Case[]   @relation("UserCase")
++  documents   Document[] @relation("UserDocument")
++  events      Event[]  @relation("UserEvent")
++}
++model Client {
++  id          String   @id @default(uuid())
++  name        String
++  type        String
++  phone       String?
++  email       String?
++  address     String?
++  status      String   @default("active")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  user        User     @relation("UserClient", fields: [userId], references: [id])
++  userId      String
++  cases       Case[]   @relation("CaseClient")
++  events      Event[]  @relation("EventClient")
++}
++model Case {
++  id           String   @id @default(uuid())
++  title        String
++  description  String?
++  status       String
++  deadline     DateTime?
++  createdAt    DateTime @default(now())
++  updatedAt    DateTime @updatedAt()
++  client       Client   @relation("CaseClient", fields: [clientId], references: [id])
++  clientId     String
++  assignedTo   User     @relation("UserCase", fields: [assignedToId], references: [id])
++  assignedToId String
++  documents    Document[] @relation("CaseDocument")
++  events       Event[]  @relation("CaseEvent")
++}
++model Document {
++  id          String   @id @default(uuid())
++  name        String
++  type        String
++  storagePath String
++  size        Int      @default(0)
++  mimeType    String   @default("application/octet-stream")
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  case        Case     @relation("CaseDocument", fields: [caseId], references: [id])
++  caseId      String
++  uploader    User     @relation("UserDocument", fields: [uploaderId], references: [id])
++  uploaderId  String
++}
++model Event {
++  id          String   @id @default(uuid())
++  title       String
++  description String?
++  startTime   DateTime
++  endTime     DateTime?
++  type        String
++  location    String?
++  createdAt   DateTime @default(now())
++  updatedAt   DateTime @updatedAt()
++  client      Client   @relation("EventClient", fields: [clientId], references: [id])
++  clientId    String?
++  case        Case     @relation("EventCase", fields: [caseId], references: [id])
++  caseId      String?
++  user        User     @relation("UserEvent", fields: [userId], references: [id])
++  userId      String?
++}   Создание первой миграции npx prisma migrate dev --name init    В корне проекта (E:\CRM\LegalFlow_CRM) создай package.json:  {
++  "name": "legalflow-crm",
++  "private": true,
++  "scripts": {
++    "install-all": "cd backend && npm install && cd ../frontend && npm install",
++    "dev:backend": "cd backend && npm run dev",
++    "dev:frontend": "cd frontend && npm run dev",
++    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
++    "build": "npm run build:backend && npm run build:frontend",
++    "build:backend": "cd backend && npm run build",
++    "build:frontend": "cd frontend && npm run build"
++  },
++  "devDependencies": {
++    "concurrently": "^8.2.2"
++  }
++}      После записи файла напиши в чат: "✅ ФАЙЛ setup-guide.md УСПЕШНО СОЗДАН. СХЕМА PRISMA КОРРЕКТНА. ЖДУ КОМАНДУ ДЛЯ УСТАНОВКИ ПАКЕТОВ."
+
+# 2026-11-25 15:31:47.080386
++yes
+
+# 2026-11-25 15:32:14.293109
++y
