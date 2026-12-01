@@ -33,7 +33,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
-      fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/api/notifications', { headers: { Authorization: 'Bearer ' + token } })
+      fetch(API + '/api/notifications', { headers: { Authorization: 'Bearer ' + token } })
         .then(r => r.json())
         .then(data => setNotifications(data.data || []))
         .catch(e => console.error('Ошибка уведомлений:', e));
@@ -43,7 +43,7 @@ export default function DashboardPage() {
     (async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/api/analytics/dashboard', { headers: { Authorization: 'Bearer ' + token } });
+        const res = await fetch(API + '/api/analytics/dashboard', { headers: { Authorization: 'Bearer ' + token } });
         const json = await res.json();
         if (json.success) setDashboardStats(json.data);
       } catch (e) { console.error('Ошибка загрузки аналитики:', e); }
@@ -399,7 +399,7 @@ export default function DashboardPage() {
               </div>
               <div className="quick-note">
                 <div className="note-check"><Check size={12} /></div>
-                <span><strong>Все системы работают</strong><small>API: ${process.env.NEXT_PUBLIC_API_URL?.replace('http://', '').replace('https://', '') || 'localhost:3001'} · PostgreSQL</small></span>
+                <span><strong>Все системы работают</strong><small>API: localhost:3001 · PostgreSQL</small></span>
               </div>
             </div>
           </div>
