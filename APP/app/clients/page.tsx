@@ -5,7 +5,7 @@ import GlobalSearch from '../../components/GlobalSearch';
 import Link from 'next/link';
 import {Scale, LayoutDashboard, Users, Briefcase, FileText, Settings, Search, Bell, ChevronDown, MoreHorizontal, Plus, X, HelpCircle, Shield, Phone, Mail, MapPin, Edit2, Trash2, Calendar } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+const API = process.env.NEXT_PUBLIC_API_URL || ''
 
 export default function ClientsPage() {
   const [clients, setClients] = useState<any[]>([]);

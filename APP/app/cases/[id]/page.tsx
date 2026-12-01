@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Scale, LayoutDashboard, Users, Briefcase, FileText, Settings, Bell, ChevronDown, HelpCircle, Shield, ArrowLeft, Bot, FileDown, Loader2, Copy, Check, Download, Calendar, Clock } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+const API = process.env.NEXT_PUBLIC_API_URL || ''
 
 export default function CaseDetailPage() {
   const params = useParams();

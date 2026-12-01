@@ -8,7 +8,7 @@ import DashboardCharts from '../components/DashboardCharts';
 
 import AIChat from '@/components/AIChat';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+const API = process.env.NEXT_PUBLIC_API_URL || ''
 
 export default function DashboardPage() {
   const [cases, setCases] = useState<any[]>([]);

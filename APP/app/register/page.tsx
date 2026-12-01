@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Scale, Mail, Lock, User, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+const API = process.env.NEXT_PUBLIC_API_URL || ''
 
 export default function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', role: 'lawyer' });

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Send, Bot, RotateCcw, Download, Copy, Check, Link2, Loader2 } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
+const API = process.env.NEXT_PUBLIC_API_URL || ''
 
 interface Message {
   role: 'user' | 'assistant';
