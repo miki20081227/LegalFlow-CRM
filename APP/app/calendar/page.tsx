@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Scale, LayoutDashboard, Users, Briefcase, FileText, Settings, Bell, ChevronDown, ChevronLeft, ChevronRight, HelpCircle, Shield, Clock, AlertTriangle, Calendar } from 'lucide-react';
 
-const API = 'http://localhost:3001';
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://${process.env.NEXT_PUBLIC_API_URL?.replace('http://', '').replace('https://', '') || 'localhost:3001'}'
 
 export default function CalendarPage() {
   const [user, setUser] = useState<any>(null);
