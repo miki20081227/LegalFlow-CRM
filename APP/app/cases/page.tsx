@@ -5,7 +5,7 @@ import GlobalSearch from '../../components/GlobalSearch';
 import Link from 'next/link';
 import {Scale, LayoutDashboard, Users, Briefcase, FileText, Settings, Search, Bell, ChevronDown, Plus, HelpCircle, Shield, MoreHorizontal, Edit, Trash2, Eye, Calendar } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://${process.env.NEXT_PUBLIC_API_URL?.replace('http://', '').replace('https://', '') || 'localhost:3001'}'
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
 export default function CasesPage() {
   const [cases, setCases] = useState<any[]>([]);

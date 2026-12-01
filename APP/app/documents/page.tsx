@@ -5,7 +5,7 @@ import GlobalSearch from '../../components/GlobalSearch';
 import Link from 'next/link';
 import {Scale, LayoutDashboard, Users, Briefcase, FileText, Settings, Search, Bell, ChevronDown, Plus, X, HelpCircle, Shield, Upload, Download, Trash2, File, FolderOpen, Calendar } from 'lucide-react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://${process.env.NEXT_PUBLIC_API_URL?.replace('http://', '').replace('https://', '') || 'localhost:3001'}'
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
 export default function DocumentsPage() {
   const [documents, setDocuments] = useState<any[]>([]);
